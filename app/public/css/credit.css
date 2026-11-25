@@ -1,0 +1,126 @@
+/* ── Samir Puri credit ────────────────────────────────────────────────
+   Footer credit + fixed watermark. Typography and the two-label roll
+   reuse the site's own label system (.l1 / nav-item roll), so nothing
+   here introduces a new visual language. */
+
+.sp-made {
+  position: relative;
+  z-index: 8; /* above .credits_link (1) and the footer background layers */
+  order: 2;   /* .credits is a column; keep this row last, after the site credit */
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.9rem;
+  /* the footer credit block sits on the dark theme surface; inherit resolves
+     to the dark label colour there, so pin the inverse label colour */
+  color: #f3f3ec; /* cream — the footer surface is #340c24 */
+  text-decoration: none;
+}
+
+.sp-made .l1 {
+  color: inherit;
+  white-space: nowrap;
+}
+
+.sp-made:hover {
+  color: #ffffff;
+}
+
+.sp-made_roll,
+.sp-wm_roll {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.sp-made_roll span,
+.sp-wm_roll span {
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.sp-made_roll span + span,
+.sp-wm_roll span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(105%);
+  opacity: 0;
+}
+
+.sp-made:hover .sp-made_roll span:first-child,
+.sp-wm_link:hover .sp-wm_roll span:first-child {
+  transform: translateY(-105%);
+  opacity: 0;
+}
+
+.sp-made:hover .sp-made_roll span + span,
+.sp-wm_link:hover .sp-wm_roll span + span {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* fixed watermark — every page, out of the reading path */
+.sp-wm {
+  position: fixed;
+  left: 1.4rem;
+  bottom: 0.95rem;
+  z-index: 40;
+  pointer-events: none;
+  font-family: var(--_fonts---font-1--primary), Arial, sans-serif;
+  mix-blend-mode: difference;
+}
+
+.sp-wm_link {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0.72;
+  text-decoration: none;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.sp-wm_link:hover {
+  opacity: 0.92;
+}
+
+.sp-wm_dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+@media (max-width: 991px) {
+  .sp-wm {
+    /* rem is 1vw on this site, so use px to keep a real edge margin on phones */
+    left: 12px;
+    bottom: 12px;
+  }
+  .sp-wm_link {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-made_roll span,
+  .sp-wm_roll span,
+  .sp-wm_link {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* second credit row ("Developed by") sits last in the stack */
+.sp-made--dev {
+  order: 3;
+  margin-top: 0.55rem;
+}

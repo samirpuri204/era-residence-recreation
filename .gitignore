@@ -1,0 +1,21 @@
+# 7.9 GB of extracted video frames — reference only, not source
+era-frames/
+
+# reference captures and check artefacts
+capture/
+checks/
+investigation.cany/
+inbox/
+reference/
+
+# tooling and scratch
+_tools/node_modules/
+_tools/*.png
+_tools/*.jpg
+_source/pages/
+
+# build output
+app/dist/
+node_modules/
+app/.vercel/
+.DS_Store
