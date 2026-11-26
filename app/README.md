@@ -1,4 +1,4 @@
-# ERA Residence — recreation build
+# Samir Puri — personal site (proprietary)
 
 Pixel- and motion-identical recreation of <https://www.era-residence.com/> (Webflow,
 GSAP + ScrollTrigger + SplitText + CustomEase + Lenis + Barba + Lottie).
@@ -60,3 +60,14 @@ Reference/source material lives one level up:
   legal PDFs, which still point at the original host.
 * The flower `.webm` videos and the showreel are video, so scroll-position screenshots of
   those areas differ frame-to-frame; that is playback, not layout.
+
+
+---
+
+## Licence
+
+Proprietary and confidential. All rights reserved. Not open source — no copying,
+modification, redistribution or hosting without written consent. See [LICENSE](../LICENSE).
+
+Repository: private (`samirpuri204/era-residence-recreation`). The footer links to it
+with the note "access on request".

@@ -124,3 +124,22 @@
   order: 3;
   margin-top: 0.55rem;
 }
+
+/* Source-code link — private repository, third row of the footer cluster */
+.sp-source {
+  order: 4;
+  margin-top: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: #f3f3ec;
+  opacity: 0.55;
+  text-decoration: none;
+  font-size: 9.9px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-family: "Maison Neue Extended", Arial, sans-serif;
+  transition: opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.sp-source:hover { opacity: 1; }
+.sp-source svg { flex: none; }
